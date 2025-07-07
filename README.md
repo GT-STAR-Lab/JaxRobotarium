@@ -114,5 +114,38 @@ else:
 ```
 where `initialize_robotarium_state` is specific to the scenario being developed. See `scenarios/navigation.py` for an example.
 
+## Citing
+If you use JaxRobotarium, please cite:
+1. Our work
+```
+@article{jain2025jaxrobotarium,
+  title={JaxRobotarium: Training and Deploying Multi-Robot Policies in 10 Minutes},
+  author={Jain, Shalin Anand and Liu, Jiazhen and Kailas, Siva and Ravichandar, Harish},
+  journal={arXiv preprint arXiv:2505.06771},
+  year={2025}
+}
+```
+2. The Robotarium
+```
+@inproceedings{pickem2017robotarium,
+  title={The robotarium: A remotely accessible swarm robotics research testbed},
+  author={Pickem, Daniel and Glotfelter, Paul and Wang, Li and Mote, Mark and Ames, Aaron and Feron, Eric and Egerstedt, Magnus},
+  booktitle={2017 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages={1699--1706},
+  year={2017},
+  organization={IEEE}
+}
+```
+If you integrate with JaxMARL, please cite:
+```
+@inproceedings{
+    flair2024jaxmarl,
+    title={JaxMARL: Multi-Agent RL Environments and Algorithms in JAX},
+    author={Alexander Rutherford and Benjamin Ellis and Matteo Gallici and Jonathan Cook and Andrei Lupu and Gar{\dh}ar Ingvarsson and Timon Willi and Ravi Hammond and Akbir Khan and Christian Schroeder de Witt and Alexandra Souly and Saptarashmi Bandyopadhyay and Mikayel Samvelyan and Minqi Jiang and Robert Tjarko Lange and Shimon Whiteson and Bruno Lacerda and Nick Hawes and Tim Rockt{\"a}schel and Chris Lu and Jakob Nicolaus Foerster},
+    booktitle={The Thirty-eight Conference on Neural Information Processing Systems Datasets and Benchmarks Track},
+    year={2024},
+}
+```
+
 ## Acknowledgements
 We would like to recognize [JaxMARL](https://github.com/FLAIROx/JaxMARL) and [MARBLER](https://github.com/GT-STAR-Lab/MARBLER) for heavily inspiring the design of this repository.
