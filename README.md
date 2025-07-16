@@ -30,7 +30,7 @@ JaxRobotarium is an  end-to-end open-source Jax-based platform designed to signi
     ```
     pip install -e .
     ```
-2. Install JaxMARL (from top of repo, clone into https://github.com/GT-STAR-Lab/JaxMARL-Robotarium/tree/jaxrobotarium-integration)
+2. Install JaxMARL (from top of repo, clone into [JaxMARL-Robotarium](https://github.com/GT-STAR-Lab/JaxMARL-Robotarium/tree/jaxrobotarium-integration)) [WIP: [add JaxRobotarium as a submodule in JaxMARL](https://github.com/FLAIROx/JaxMARL/issues/156)]
     ```
     pip install -e .
     ```
@@ -38,10 +38,11 @@ JaxRobotarium is an  end-to-end open-source Jax-based platform designed to signi
     ```
     pip install nvidia-cuda-runtime-cu12
     ```
-4. Install Jax (this will probably give you pip dependency resolver errors, ignore them)
+4. Install Jax (use the current version supported by JaxMARL)
     ```
-    pip install -U "jax[cuda12]==0.5.0"
+    pip install -U "jax[cuda12]==0.4.38"
     ```
+5. Install Flax (use the version associated with the jax version [here](https://github.com/jax-ml/jax-ai-stack/releases))
 ### Install Robotarium Simulator
 1. Initialize the Robotarium Simulator submodule
     ```
