@@ -204,6 +204,7 @@ class Discovery(RobotariumEnv):
         tag_pos = state.p_pos[self.num_sensing:self.num_sensing+self.num_tagging, :2]  # get x, y of only landmark agents
         landmark_dist = jnp.linalg.norm(tag_pos[:, None] - landmark_pos[None, :], axis=-1)    # get dist from all tagging agents to all landmarks
         tagged = landmark_dist < state.het_rep[self.num_sensing:self.num_sensing+self.num_tagging, 1, None] # compare to tag radii per agent
+        tagged = tagged.any(axis=0)
         tagged = jnp.logical_or(state.landmark_tagged, tagged)
         num_tagged = jnp.sum(tagged*1 - state.landmark_tagged*1) # multiplied by 1 to get conversion to int
 

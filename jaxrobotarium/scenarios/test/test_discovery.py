@@ -88,6 +88,66 @@ class TestDiscovery(unittest.TestCase):
         rewards = self.env.rewards(state)
         self.assertEqual(rewards['agent_0'], 5)
         self.assertEqual(rewards['agent_1'], 5)
+
+    def test_reward_multi_tagging_agents(self):
+        env = Discovery(
+            num_agents=4,
+            num_landmarks=6,
+            action_type="Discrete",
+            max_steps=80,
+            update_frequency=1,
+            num_sensing=2,
+            num_tagging=2,
+            tag_shaping=5,
+            sense_shaping=1,
+            time_shaping=-0.05,
+            heterogeneity={
+                'type': 'capability_set',
+                'obs_type': 'full_capability_set',
+                'values': [[0.45, 0], [0.45, 0], [0, 0.25], [0, 0.25]],
+                'sample': False,
+            },
+        )
+        _, state = env.reset(self.key)
+
+        # (a) Two tagging agents simultaneously within radius (0.25) of landmark 0
+        # must award a single tag reward (+5) plus time_shaping (-0.05), not +10.
+        p_pos_double = jnp.array([
+            [-1.2, 0.8, 0.0],   # sensing agent 0 (far from all landmarks)
+            [0.0, 0.8, 0.0],    # sensing agent 1 (far from all landmarks)
+            [-0.18, 0.0, 0.0],  # tagging agent 2 (0.18 < 0.25 from landmark 0)
+            [0.18, 0.0, 0.0],   # tagging agent 3 (0.18 < 0.25 from landmark 0)
+            [0.0, 0.0, 0.0],    # landmark 0
+            [-1.2, -0.8, 0.0],  # landmark 1
+            [-0.6, -0.8, 0.0],  # landmark 2
+            [0.6, -0.8, 0.0],   # landmark 3
+            [1.2, -0.8, 0.0],   # landmark 4
+            [1.2, 0.8, 0.0],    # landmark 5
+        ])
+        state_double = state.replace(
+            p_pos=p_pos_double,
+            landmark_sensed=jnp.zeros((6,), dtype=bool),
+            landmark_tagged=jnp.zeros((6,), dtype=bool),
+        )
+        rewards = env.rewards(state_double)
+        with self.subTest("simultaneous_tag"):
+            for i in range(4):
+                self.assertAlmostEqual(float(rewards[f'agent_{i}']), 5.0 - 0.05, places=5)
+
+        # (b) Step penalty stays active at 3/6 and 4/6 tagged, and turns off only at 6/6.
+        p_pos_far = p_pos_double.at[2, :2].set(jnp.array([-0.6, 0.4]))
+        p_pos_far = p_pos_far.at[3, :2].set(jnp.array([0.6, 0.4]))
+        for num_done, expected in ((3, -0.05), (4, -0.05), (6, 0.0)):
+            with self.subTest(num_tagged=num_done):
+                mask = jnp.arange(6) < num_done
+                st = state.replace(
+                    p_pos=p_pos_far,
+                    landmark_sensed=jnp.zeros((6,), dtype=bool),
+                    landmark_tagged=mask,
+                )
+                rew = env.rewards(st)
+                for i in range(4):
+                    self.assertAlmostEqual(float(rew[f'agent_{i}']), expected, places=5)
     
     def test_get_obs(self):
         _, state = self.env.reset(self.key)
